@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://geo-mechanics.github.io/sitemap.xml
