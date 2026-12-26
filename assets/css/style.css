@@ -123,6 +123,7 @@ html[lang="fr"] .site-title{font-size:clamp(1rem,.6rem + 1.1vw,1.4rem)}
 .person strong{display:block;font-size:.95rem;color:var(--c-heading)}
 .person img,.person .avatar{width:min(100%,120px);aspect-ratio:1;margin:0 auto .7rem;border-radius:50%;border:2px solid var(--c-line)}
 .person img{display:block;object-fit:cover}
+body[data-protect-images] .person img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 .person--director{max-width:320px;margin:.4rem auto;padding:.4rem}
 .person--director img,.person--director .avatar{width:min(100%,160px);font-size:2.2rem}
 .course{margin:.8rem 0;padding:.8rem 1rem;border:1px solid var(--c-line);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}

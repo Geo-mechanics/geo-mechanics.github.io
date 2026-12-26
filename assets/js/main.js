@@ -99,6 +99,31 @@ var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
     });
   }
 
+  function protectGroupImages() {
+    if (!doc.body.hasAttribute('data-protect-images')) return;
+    function isGroupImage(target) {
+      return target && target.closest && target.closest('.person img');
+    }
+    ['contextmenu', 'dragstart'].forEach(function (type) {
+      doc.addEventListener(type, function (e) {
+        if (isGroupImage(e.target)) e.preventDefault();
+      });
+    });
+    doc.addEventListener('copy', function (e) {
+      var selection = window.getSelection();
+      if (!selection || selection.isCollapsed) return;
+      var images = $$('.person img');
+      for (var i = 0; i < selection.rangeCount; i++) {
+        for (var j = 0; j < images.length; j++) {
+          if (selection.getRangeAt(i).intersectsNode(images[j])) {
+            e.preventDefault();
+            return;
+          }
+        }
+      }
+    });
+  }
+
   function reveal() {
     var items = $$('[data-reveal],[data-stagger],[data-pop]');
     if (!items.length) return;
@@ -213,6 +238,7 @@ var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
   mobileMenu();
   profileCard();
   photoFallback();
+  protectGroupImages();
   reveal();
   timelines();
   publicationFilter();
