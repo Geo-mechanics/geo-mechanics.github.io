@@ -1,7 +1,5 @@
 /* Energy and Environmental Geomechanics Group — site script */
 
-var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
-
 (function () {
   'use strict';
 
@@ -13,8 +11,8 @@ var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
   var hasObserver = 'IntersectionObserver' in window;
 
   var TEXT = {
-    en: { updated: 'Last updated: ', locale: 'en-GB', shown: 'publications shown', top: 'Back to top' },
-    fr: { updated: 'Dernière mise à jour : ', locale: 'fr-CA', shown: 'publications affichées', top: 'Retour en haut de la page' }
+    en: { shown: 'publications shown', top: 'Back to top' },
+    fr: { shown: 'publications affichées', top: 'Retour en haut de la page' }
   }[lang];
 
   function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
@@ -32,12 +30,6 @@ var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
       if (!ticking) { ticking = true; requestAnimationFrame(run); }
     }, { passive: true });
     run();
-  }
-
-  function lastUpdated() {
-    var date = new Date(LAST_UPDATED + 'T12:00:00');
-    var text = isNaN(date) ? LAST_UPDATED : date.toLocaleDateString(TEXT.locale, { day: 'numeric', month: 'long', year: 'numeric' });
-    $$('[data-last-updated]').forEach(function (el) { el.textContent = TEXT.updated + text; });
   }
 
   function navHeight() {
@@ -233,7 +225,6 @@ var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
     onScroll(function () { btn.classList.toggle('is-visible', scrollY() > 600); });
   }
 
-  lastUpdated();
   navHeight();
   mobileMenu();
   profileCard();
